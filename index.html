@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Scenario Ten</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Roboto;font-weight:100 900;font-display:swap;src:url(roboto.woff2) format("woff2")}
+.dt{--bg:#fff;--soft:#F3F4F8;--ink:#12141C;--mute:#565C6B;--line:#DADDE6;--acc:#2340C4;--on:#fff;--tint:#E9EDFC;--okb:#E4F4EA;--ok:#0B6637;--nob:#FCE9E6;--no:#A32618;--wb:#FFF3D6;--wi:#4A3600;--wl:#8A6100}
+.dt{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);color-scheme:light;font:400 1rem/1.45 Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.dt *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}.dt h1,.dt h2,.dt h3,.dt p,.dt ul{margin:0;padding:0;font-weight:inherit;font-size:inherit}.dt svg{flex:none;display:block}
+.dt button,.dt input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation;text-align:inherit}.dt :focus-visible{outline:3px solid var(--acc);outline-offset:2px}.dt h1:focus{outline:0}
+.dt .scr{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 28px;gap:24px;overflow-wrap:anywhere}.dt .scr>*{flex:none}.dt .scr{scrollbar-width:none}
+.dt .t1{font-size:1.75rem;line-height:1.15;font-weight:700;letter-spacing:-.015em}.dt .t2{font-size:1.125rem;font-weight:700;line-height:1.3}.dt .m{color:var(--mute)}.dt .s{font-size:.875rem}.dt .st{display:flex;flex-direction:column;gap:4px}
+.dt .b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;padding:10px 18px;border-radius:14px;font-weight:700;font-size:1.0625rem;background:var(--acc);color:var(--on)}.dt .b:disabled{background:var(--soft);color:var(--mute);cursor:default}.dt .b.o{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--acc)}.dt .b:active:not(:disabled){opacity:.85}
+
+.dt .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:1.125rem;font-weight:500;line-height:1.3}.dt .big b{font-size:5rem;line-height:.85;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.dt .bx{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}.dt .nt{background:var(--wb);color:var(--wi);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.dt .it{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:14px 0;border-top:1px solid var(--line)}.dt .it span{flex:1;min-width:0}
+.dt .nav{flex:none;display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}.dt .nav button{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);font-size:.875rem;font-weight:500}.dt .nav button[aria-current=page]{color:var(--acc);font-weight:700}.dt .nav button:focus-visible{outline-offset:-4px}
+.dt .top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 4px 8px}.dt .x{width:48px;height:48px;flex:none;display:grid;place-items:center}.dt .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.dt .bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.dt .qq{font-size:1.25rem;line-height:1.42}.dt .em{font-weight:800;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:4px}.dt .tag{align-self:flex-start;color:var(--acc);background:var(--tint);border-radius:8px;padding:4px 10px;font-weight:500}
+.dt .ops{display:flex;flex-direction:column;gap:10px;margin-top:auto}.dt .op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px 12px 14px;border-radius:16px;font-size:1.0625rem;line-height:1.35;box-shadow:inset 0 0 0 1.5px var(--line)}.dt .op b{flex:none;min-width:1.25rem;text-align:center;color:var(--mute);font-weight:700}.dt .op{flex-wrap:wrap;hyphens:auto}.dt .op span{flex:1 1 10rem;min-width:0}.dt .op[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--acc);background:var(--tint)}.dt .op[aria-pressed=true] b{color:var(--acc)}
+.dt .ft{flex:none;padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.dt .rs{margin:calc(-28px - env(safe-area-inset-top,0px)) -20px 0;padding:calc(32px + env(safe-area-inset-top,0px)) 20px 24px;display:flex;flex-direction:column;gap:14px;background:var(--nob)}.dt .rs.y{background:var(--okb)}.dt .rs .x{margin:-6px -12px -6px auto}.dt .rs>div{display:flex;align-items:center}.dt .rs h1{display:flex;align-items:center;gap:12px;color:var(--no);font-size:1.375rem;font-weight:700;line-height:1.2}.dt .rs.y h1{color:var(--ok)}
+.dt .sc{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}.dt .ck{border:2px dashed var(--wl);border-radius:14px;padding:12px 16px}.dt .tm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--soft);border-radius:14px;padding:6px 6px 6px 16px}.dt .tm span{flex:1 1 9rem;min-width:0}.dt .tm button{min-height:48px;padding:8px 18px;border-radius:10px;font-weight:700;color:var(--acc);background:var(--bg)}
+.dt .mk{list-style:none;display:flex;flex-direction:column;gap:4px;margin:0 -12px!important}.dt .mk li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:9px 12px;border-radius:10px}.dt .mk li b{min-width:1rem}.dt .mk li span{flex:1 1 60%;min-width:0}.dt .mk li em{font-style:normal;font-weight:700;font-size:.875rem;flex:1 0 100%;padding-left:28px}.dt .mk .y{background:var(--okb)}.dt .mk .y em{color:var(--ok)}.dt .mk .n{background:var(--nob)}.dt .mk .n em{color:var(--no)}
+.dt .two{display:flex;flex-wrap:wrap;gap:16px 32px}.dt .two b{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}.dt .rw{display:flex;align-items:center;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.dt .rw span{flex:1;min-width:0}.dt .rw small{display:block;font-size:.875rem;color:var(--mute)}.dt .rw b{font-size:1.0625rem}
+.dt .in{width:100%;min-height:56px;padding:10px 16px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--mute);cursor:text}.dt .dim{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:2}.dt .sh{width:100%;max-height:100%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.dt .ts{position:absolute;left:20px;right:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 18px}
+.dt small{display:block;font-size:.875rem;font-weight:400;color:var(--mute);line-height:1.4}.dt small:empty{display:none}.dt .k1 circle{fill:var(--ok)}.dt .k0 circle{fill:var(--no)}.dt .k1 path,.dt .k0 path{stroke:#fff}.dt .k2 circle{fill:var(--bg);stroke:var(--ok);stroke-width:2}.dt .k2 path{stroke:var(--ok)}.dt .cp b,.dt .pc{white-space:nowrap;overflow-wrap:normal}.dt .kn circle{stroke:#7A8194;stroke-width:2;fill:none}
+.dt .ds{display:flex;flex-wrap:wrap;gap:7px}.dt .pn{background:var(--soft);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}.dt .ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.dt .sc0{font-weight:700;font-size:1.125rem}.dt .sm{align-items:flex-start;width:100%;gap:18px}.dt .lk{display:flex;align-items:center;gap:10px;color:var(--acc);font-weight:700}.dt .pc{font-size:1.125rem;font-variant-numeric:tabular-nums}
+.dt .cal{display:flex;flex-direction:column}.dt .ch{display:flex;align-items:center}.dt .ch h2{flex:1}.dt .ch .x:last-child{margin-right:-14px}.dt .ch .x:disabled{color:#B4B9C6;cursor:default}.dt .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.dt .wk i{font-style:normal;font-size:.8125rem;color:var(--mute);text-align:center;padding:2px 0 4px}
+.dt .cd{height:48px;display:grid;place-items:center;color:var(--mute)}.dt .cd b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:400;font-variant-numeric:tabular-nums}.dt .cd:disabled{cursor:default}.dt .cd.has b{background:#D5DDFB;color:#1B33A3;font-weight:700}.dt .cd.now b{background:var(--acc);color:#fff;font-weight:700}.dt .cd[aria-pressed=true] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.dt .ins{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1.5px solid var(--line);border-radius:16px;padding:10px 10px 10px 16px}.dt .ins p{flex:1 1 9rem}.dt .ins button{min-height:48px;padding:8px 16px;border-radius:12px;background:var(--tint);color:var(--acc);font-weight:700}
+.dt .cps{display:flex;flex-wrap:wrap;gap:8px}.dt .cp{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}.dt .cp[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}.dt .op:disabled{background:var(--soft);color:var(--mute);cursor:default}
+
+.dt .cx{background:var(--soft);border-radius:14px;padding:12px 14px}.dt .pics{display:flex;flex-direction:column;gap:12px}.dt .pic{display:block;width:100%}.dt .pic img{display:block;max-width:100%;width:auto;height:auto;max-height:46vh;border-radius:10px;background:var(--soft);margin:0 auto}.dt .pic small{text-align:center;padding-top:4px}
+.dt .zoom{position:absolute;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.dt .zoom>div{flex:1;min-height:0;overflow:auto;display:grid;touch-action:pan-x pan-y pinch-zoom}.dt .zoom img{width:160%;max-width:none;margin:auto}.dt .zoom .b{width:auto;margin:12px 20px 0}
+html,body{height:100%;margin:0;background:#fff;overscroll-behavior:none}
+#phone{width:100%;height:100vh;height:100dvh}.dt{width:100%;height:100%}
+@media(min-width:600px){body{background:#E4E6EC}#phone{width:412px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div id="phone"><p style="margin:0;padding:32px 20px;font:400 1rem/1.45 Roboto,system-ui,sans-serif;color:#565C6B">Opening your questions…</p></div>
+<template id="tpl">
+<div class="dt" ref="{{root}}">
+<sc-if value="{{isToday}}" hint-placeholder-val="{{true}}">
+<main class="scr" data-k="today" style="gap: 18px; padding-bottom: 16px">
+<header class="st"><h1 class="t1" tabindex="-1">{{t.head}}</h1><p class="m">{{t.sub}}</p></header>
+<sc-if value="{{t.wa}}" hint-placeholder-val="{{false}}"><section class="nt"><h2 class="t2">Open this in Chrome to install it</h2><p>You are inside another app. Tap the three dots at the top, then “Open in Chrome”.</p></section></sc-if>
+<sc-if value="{{t.install}}" hint-placeholder-val="{{false}}"><section class="ins"><p>Put this on your home screen. It works without internet.</p><button type="button" onClick="{{ask}}">Install app</button></section></sc-if>
+<section class="cal" aria-label="Calendar">
+<div class="ch"><h2 class="t2" aria-live="polite">{{c.name}}</h2><button type="button" class="x" aria-label="Previous month" disabled="{{c.noPrev}}" onClick="{{c.prev}}"><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2L2 9l6 7"></path></svg></button><button type="button" class="x" aria-label="Next month" disabled="{{c.noNext}}" onClick="{{c.next}}"><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></button></div>
+<div class="cg wk" aria-hidden="true"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div>
+<div class="cg"><sc-for list="{{c.days}}" as="d" hint-placeholder-count="31"><button type="button" class="{{d.c}}" disabled="{{d.off}}" aria-label="{{d.label}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}"><b>{{d.n}}</b></button></sc-for></div>
+</section>
+<section class="pn" aria-live="polite">
+<div class="ph"><h2 class="t2">{{t.title}}</h2><p class="sc0">{{t.score}}</p></div>
+<sc-if value="{{t.marks}}" hint-placeholder-val="{{true}}"><div class="ds" aria-hidden="true"><sc-for list="{{t.marks}}" as="k" hint-placeholder-count="10"><svg class="{{k.ic}}" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><path d="{{k.d}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-for></div></sc-if>
+<p>{{t.line}}</p>
+<sc-if value="{{t.extra}}" hint-placeholder-val="{{false}}"><p class="m">{{t.extra}}</p></sc-if>
+</section>
+<sc-if value="{{t.pace}}" hint-placeholder-val="{{false}}"><p class="m">{{t.pace}}</p></sc-if>
+<sc-if value="{{t.any}}" hint-placeholder-val="{{false}}"><section><sc-for list="{{t.rows}}" as="x" hint-placeholder-count="3"><button type="button" class="it" onClick="{{x.open}}"><svg class="{{x.ic}}" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><path d="{{x.d}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{x.text}}<small>{{x.sub}}</small></span><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></button></sc-for></section></sc-if>
+</main>
+<sc-if value="{{t.btn}}" hint-placeholder-val="{{true}}"><footer class="ft" data-k="tft" style="padding-bottom: 12px"><button type="button" class="b" onClick="{{start}}">{{t.btn}}</button></footer></sc-if>
+</sc-if>
+
+<sc-if value="{{isF}}" hint-placeholder-val="{{false}}">
+<main class="scr" data-k="f">
+<header class="st" style="gap: 14px"><h1 class="t1" tabindex="-1">Quiz complete</h1><p class="big"><b>{{f.right}}</b><span>{{f.of}}</span></p></header>
+<sc-for list="{{f.groups}}" as="g" hint-placeholder-count="2"><section class="st"><h2 class="t2">{{g.name}}</h2><p class="m" style="margin-bottom: 8px">{{g.note}}</p><sc-for list="{{g.rows}}" as="x" hint-placeholder-count="3"><button type="button" class="it" onClick="{{x.open}}"><svg class="{{x.ic}}" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><path d="{{x.d}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{x.text}}<small>{{x.sub}}</small></span><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></button></sc-for></section></sc-for>
+</main>
+<footer class="ft" data-k="fft" style="border-top: 1px solid var(--line)"><button type="button" class="b" onClick="{{toToday}}">Done</button></footer>
+</sc-if>
+
+<sc-if value="{{isL}}" hint-placeholder-val="{{false}}">
+<header class="top" data-k="ltop"><button type="button" class="x" aria-label="Back to Progress" onClick="{{backProgress}}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-7 7 7 7"></path></svg></button><span class="m">Progress</span></header>
+<main class="scr" data-k="l" style="padding-top: 8px; gap: 18px">
+<header class="st"><h1 class="t1" tabindex="-1">{{l.name}}</h1><p>{{l.first}}</p><p class="m">{{l.done}}</p></header>
+<div class="cps" role="group" aria-label="Show"><sc-for list="{{l.chips}}" as="p" hint-placeholder-count="4"><button type="button" class="cp" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><sc-if value="{{p.ic}}" hint-placeholder-val="{{true}}"><svg class="{{p.ic}}" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><path d="{{p.d}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span>{{p.t}}</span><b>{{p.n}}</b></button></sc-for></div>
+<sc-if value="{{l.redo}}"><button type="button" class="b" onClick="{{l.redoGo}}">{{l.redo}}</button></sc-if>
+<section><sc-for list="{{l.rows}}" as="x" hint-placeholder-count="6"><button type="button" class="it" onClick="{{x.open}}"><svg class="{{x.ic}}" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><path d="{{x.d}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{x.text}}<small>{{x.sub}}</small></span><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></button></sc-for><sc-if value="{{l.empty}}" hint-placeholder-val="{{false}}"><p class="m">{{l.empty}}</p></sc-if><sc-if value="{{l.more}}" hint-placeholder-val="{{false}}"><button type="button" class="b o" style="margin-top: 12px" onClick="{{l.show}}">{{l.more}}</button></sc-if></section>
+</main>
+</sc-if>
+
+<sc-if value="{{isQ}}" hint-placeholder-val="{{false}}">
+<header class="top" data-k="qtop"><button type="button" class="x" aria-label="Close. Your progress is kept" onClick="{{toToday}}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"></path></svg></button><div class="bar" aria-hidden="true"><i style="width: {{q.pct}}"></i></div><span class="m s" style="white-space: nowrap; margin-left: 6px">{{q.pos}}</span></header>
+<main class="scr" data-k="q" style="padding-top: 16px; padding-bottom: 12px; gap: 16px">
+<sc-if value="{{q.retry}}" hint-placeholder-val="{{false}}"><p class="tag s">{{q.tag}}</p></sc-if>
+<sc-if value="{{q.ctx}}"><p class="cx">{{q.ctx}}</p></sc-if>
+<h1 class="qq" tabindex="-1"><sc-for list="{{q.parts}}" as="p" hint-placeholder-count="1"><span class="{{p.c}}">{{p.t}}</span></sc-for></h1>
+<sc-if value="{{q.pics}}"><div class="pics"><sc-for list="{{q.pics}}" as="z"><button type="button" class="pic" aria-label="Open picture full size" onClick="{{z.open}}"><img src="{{z.src}}" width="{{z.w}}" height="{{z.h}}" alt="{{z.alt}}"><small>{{z.cap}}</small></button></sc-for></div></sc-if>
+<div class="ops" role="group" aria-label="Options"><sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4"><button type="button" class="op" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><b>{{o.l}}</b><span>{{o.t}}</span></button></sc-for></div>
+</main>
+<footer class="ft" data-k="qft"><button type="button" class="b" disabled="{{q.off}}" onClick="{{check}}">Check answer</button></footer>
+</sc-if>
+
+<sc-if value="{{isA}}" hint-placeholder-val="{{false}}">
+<main class="scr" data-k="a">
+<section class="{{a.cls}}">
+<div><h1 tabindex="-1"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"></circle><path d="{{a.icon}}" stroke="var(--bg)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{a.head}}</span></h1><sc-if value="{{a.leave}}" hint-placeholder-val="{{true}}"><button type="button" class="x" aria-label="Close. Your progress is kept" onClick="{{toToday}}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"></path></svg></button></sc-if></div>
+<p class="t2">{{a.right}}</p>
+<sc-if value="{{a.wrong}}" hint-placeholder-val="{{false}}"><p>{{a.chose}}</p></sc-if>
+<sc-if value="{{a.hist}}" hint-placeholder-val="{{false}}"><p class="s">{{a.hist}}</p></sc-if>
+</section>
+<sc-if value="{{a.e}}"><p style="font-size: 1.0625rem; line-height: 1.55">{{a.e}}</p></sc-if>
+<sc-if value="{{a.why}}"><section class="st" style="gap: 14px"><h2 class="t2">{{a.whyHead}}</h2><sc-for list="{{a.why}}" as="w"><p><b>{{w.l}}. {{w.t}}</b><br>{{w.e}}</p></sc-for></section></sc-if>
+<sc-if value="{{a.note}}" hint-placeholder-val="{{false}}"><section class="nt"><h2 class="t2">{{a.noteHead}}</h2><p>{{a.note}}</p></section></sc-if>
+<section class="sc">
+<h2 class="t2">{{a.from}}</h2>
+<sc-if value="{{a.unsure}}" hint-placeholder-val="{{false}}"><div class="ck"><p style="font-weight: 700">Check this one</p><p>{{a.st}}</p></div></sc-if>
+<div><p>{{a.book}}</p><sc-if value="{{a.page}}"><p>{{a.page}}</p></sc-if><sc-if value="{{a.link}}"><p><a href="{{a.link}}" target="_blank" rel="noopener" style="color: var(--acc)">Open the source</a></p></sc-if><sc-if value="{{a.ans}}" hint-placeholder-val="{{false}}"><p>{{a.ans}}</p></sc-if><sc-if value="{{a.sure}}" hint-placeholder-val="{{true}}"><p class="m">{{a.st}}</p></sc-if></div>
+<sc-if value="{{a.term}}" hint-placeholder-val="{{true}}"><div class="tm"><span>Search: <b>{{a.term}}</b></span><button type="button" onClick="{{copy}}">{{a.copy}}</button></div></sc-if>
+<sc-if value="{{a.noterm}}" hint-placeholder-val="{{false}}"><p class="m">{{a.noterm}}</p></sc-if>
+</section>
+<section class="sc"><h2 class="t2">The question</h2><sc-if value="{{a.ctx}}"><p class="cx">{{a.ctx}}</p></sc-if><p><sc-for list="{{a.parts}}" as="p" hint-placeholder-count="1"><span class="{{p.c}}">{{p.t}}</span></sc-for></p>
+<sc-if value="{{a.pics}}"><div class="pics"><sc-for list="{{a.pics}}" as="z"><button type="button" class="pic" aria-label="Open picture full size" onClick="{{z.open}}"><img src="{{z.src}}" width="{{z.w}}" height="{{z.h}}" alt="{{z.alt}}"><small>{{z.cap}}</small></button></sc-for></div></sc-if>
+<ul class="mk"><sc-for list="{{a.opts}}" as="o" hint-placeholder-count="4"><li class="{{o.c}}"><b>{{o.l}}</b><span>{{o.t}}</span><sc-if value="{{o.tag}}" hint-placeholder-val="{{false}}"><em>{{o.tag}}</em></sc-if></li></sc-for></ul>
+<p class="m s">{{a.topic}}</p></section>
+</main>
+<footer class="ft" data-k="aft" style="border-top: 1px solid var(--line)"><sc-if value="{{a.again}}"><button type="button" class="b o" onClick="{{a.again}}">Do this question again</button></sc-if><button type="button" class="b" onClick="{{a.act}}">{{a.btn}}</button></footer>
+</sc-if>
+
+<sc-if value="{{isP}}" hint-placeholder-val="{{false}}">
+<main class="scr" data-k="p" style="gap: 28px">
+<h1 class="t1" tabindex="-1">Progress</h1>
+<button type="button" class="pn sm" onClick="{{p.open}}"><span class="big"><b>{{p.done}}</b><span>{{p.of}}</span></span><span class="bar" style="flex: none; height: 8px; display: block; align-self: stretch" aria-hidden="true"><i style="width: {{p.pct}}"></i></span><span class="two"><span><b>{{p.first}}</b><span>{{p.ratio}}</span></span><span><b>{{p.wait}}</b><span>waiting for retry</span></span></span><span class="lk">See every question <svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></span></button>
+<sc-if value="{{p.late}}" hint-placeholder-val="{{false}}"><section class="nt"><h2 class="t2">Time to save a backup</h2><p>{{p.lateText}}</p><button type="button" class="b" style="margin-top: 10px" onClick="{{backup}}">Save a backup</button></section></sc-if>
+<section class="st"><h2 class="t2">{{p.topHead}}</h2><p class="m" style="margin-bottom: 10px">{{p.topSub}}</p><sc-for list="{{p.topics}}" as="r" hint-placeholder-count="5"><button type="button" class="it" onClick="{{r.open}}"><span>{{r.n}}<small>{{r.r}}</small><small>{{r.c}}</small></span><b class="pc">{{r.p}}</b><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></button></sc-for><sc-if value="{{p.hid}}" hint-placeholder-val="{{true}}"><button type="button" class="b o" style="margin-top: 8px" onClick="{{showAll}}">{{p.hid}}</button></sc-if></section>
+<section class="st"><h2 class="t2" style="margin-bottom: 10px">By source</h2><sc-for list="{{p.src}}" as="r" hint-placeholder-count="2"><button type="button" class="it" onClick="{{r.open}}"><span>{{r.n}}<small>{{r.r}}</small><small>{{r.c}}</small></span><b class="pc">{{r.p}}</b><svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 7-6 7"></path></svg></button></sc-for></section>
+<section class="st" style="gap: 12px"><h2 class="t2">Backup</h2><p>{{p.bk}}</p><button type="button" class="b o" onClick="{{backup}}">Save a backup</button><button type="button" class="b o" onClick="{{restore}}">Restore a backup</button></section>
+</main>
+</sc-if>
+
+<sc-if value="{{isS}}" hint-placeholder-val="{{false}}">
+<main class="scr" data-k="s"><h1 class="t1" tabindex="-1">Replace the progress on this phone?</h1><div><div class="rw"><span>On this phone now</span><b>{{s.a}}</b></div><div class="rw" style="border-bottom: 1px solid var(--line)"><span>{{s.when}}</span><b>{{s.b}}</b></div></div><p>{{s.warn}}</p></main>
+<footer class="ft" data-k="sft"><button type="button" class="b" onClick="{{toProgress}}">Keep what is on this phone</button><button type="button" class="b o" onClick="{{replace}}">Replace with the backup</button></footer>
+</sc-if>
+
+<sc-if value="{{isK}}" hint-placeholder-val="{{false}}">
+<main class="scr" data-k="k"><h1 class="t1" tabindex="-1">Open your link again</h1><p>{{k.msg}}</p><div class="st" style="gap: 8px"><label for="dtlk" style="font-weight: 500">Your link</label><input id="dtlk" class="in" type="text" autocomplete="off" value="{{k.val}}" onInput="{{k.type}}"></div><button type="button" class="b" disabled="{{k.off}}" onClick="{{k.open}}">Open</button></main>
+</sc-if>
+
+<sc-if value="{{tabs}}" hint-placeholder-val="{{true}}">
+<nav class="nav" data-k="nav" aria-label="Main"><button type="button" aria-current="{{curT}}" onClick="{{toToday}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14v14H5zM5 10h14M9 3v4M15 3v4"></path></svg><span>Quiz</span></button><button type="button" aria-current="{{curP}}" onClick="{{toProgress}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"></path></svg><span>Progress</span></button></nav>
+</sc-if>
+<sc-if value="{{pick}}" hint-placeholder-val="{{false}}"><div class="dim" data-k="pick"><section class="sh" role="dialog" aria-modal="true" aria-label="Choose your set"><h2 class="t1" style="font-size: 1.375rem">Choose your set</h2><div class="st" style="gap: 10px"><sc-for list="{{sets}}" as="o" hint-placeholder-count="2"><button type="button" class="op" disabled="{{o.off}}" onClick="{{o.go}}"><span style="font-weight: 700">{{o.name}}<small>{{o.what}}</small><small>{{o.count}}</small></span></button></sc-for><button type="button" class="b o" style="box-shadow: none" onClick="{{noPick}}">Cancel</button></div></section></div></sc-if>
+<sc-if value="{{big}}"><div class="zoom" data-k="zoom" role="dialog" aria-modal="true" aria-label="Picture"><div><img src="{{big}}" alt="Clinical picture, full size"></div><button type="button" class="b" onClick="{{noBig}}">Close picture</button></div></sc-if>
+<div role="status"><sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><p class="ts">{{toast}}</p></sc-if></div>
+</div>
+</template>
+<script>
+"use strict";
+window.DT_LOCAL = true;
+/* Small renderer: fills the template above and updates only what changed. */
+class DCLogic {
+  constructor(p) { this.props = p; }
+  setState(o) { Object.assign(this.state, o); this.forceUpdate(); }
+  forceUpdate() { if (this.q) return; this.q = true; queueMicrotask(() => { this.q = false; paint(); }); }
+}
+const look = (p, s) => { p = p.trim(); if (p === "true") return true; if (p === "false") return false; return p.split(".").reduce((o, k) => (o == null ? o : o[k]), s); };
+const HOLE = /\{\{([^}]+)\}\}/g, ONE = /^\{\{([^}]+)\}\}$/, fill = (t, s) => t.replace(HOLE, (_, p) => { const v = look(p, s); return v == null || v === false ? "" : v; });
+function make(src, s, out) {
+  for (const n of src.childNodes) {
+    if (n.nodeType === 3) { if (n.data.trim() || !/\n/.test(n.data)) out.append(document.createTextNode(fill(n.data, s))); continue; }
+    if (n.nodeType !== 1) continue;
+    if (n.localName === "sc-if") { if (look(n.getAttribute("value").slice(2, -2), s)) make(n, s, out); continue; }
+    if (n.localName === "sc-for") { for (const x of look(n.getAttribute("list").slice(2, -2), s) || []) make(n, Object.assign(Object.create(s), { [n.getAttribute("as")]: x }), out); continue; }
+    const e = n.cloneNode(false); e.$h = {};
+    for (const { name, value } of [...n.attributes]) {
+      const m = value.match(ONE), v = m ? look(m[1], s) : value.includes("{{") ? fill(value, s) : value;
+      if (name === "ref") { e.removeAttribute(name); e.$r = v; }
+      else if (name.startsWith("on")) { e.removeAttribute(name); e.$h[name.slice(2)] = v; }
+      else if (/^aria-/.test(name)) e.setAttribute(name, String(v));
+      else if (v === false || v == null) e.removeAttribute(name); else e.setAttribute(name, v === true ? "" : v);
+    }
+    make(n, s, e); out.append(e);
+  }
+}
+const fire = (ev) => { const e = ev.currentTarget; e.$h[ev.type] && e.$h[ev.type](ev); };
+const arm = (e) => { if (e.nodeType !== 1) return; for (const t in e.$h) e.addEventListener(t, fire); if (e.$r) e.$r(e); e.childNodes.forEach(arm); };
+function sync(a, b) {
+  const x = [...a.childNodes], y = [...b.childNodes];
+  y.forEach((n, i) => {
+    const o = x[i];
+    if (!o) { a.append(n); arm(n); return; }
+    if (o.nodeName !== n.nodeName || (o.nodeType === 1 && (o.getAttribute("data-k") !== n.getAttribute("data-k") || Object.keys(o.$h).join() !== Object.keys(n.$h).join()))) { o.replaceWith(n); arm(n); return; }
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    for (const t of [...o.attributes]) if (!n.hasAttribute(t.name)) o.removeAttribute(t.name);
+    for (const t of n.attributes) if (o.getAttribute(t.name) !== t.value) o.setAttribute(t.name, t.value);
+    if (o.localName === "input" && o.value !== n.value) o.value = n.value;
+    o.$h = n.$h; sync(o, n);
+  });
+  x.slice(y.length).forEach((n) => n.remove());
+}
+</script>
+<script>
+"use strict";
+const START = "2026-12-30", EXAM = "2027-12-01", PICS = 352;
+let BANK = [];
+class Component extends DCLogic {
+  blank() { return { view: 'today', one: null, toast: '', dlg: false, pick: false, allT: false, copied: false, link: '', bad: '', sel: '', mon: '', list: null, show: 30, big: '' }; }
+  state = this.blank();
+  LS = 'scenarioten.v1';
+  pos = {};
+  root = (el) => { this.el = el; };
+  setup() {
+    if (this.st) return;
+    this.Q = BANK; this.BY = {}; this.Q.forEach((q) => { this.BY[q.id] = q; });
+    this.local = typeof window !== 'undefined' && !!window.DT_LOCAL;
+    this.st = this.fresh();
+    if (this.local) { try { const o = JSON.parse(localStorage.getItem(this.LS)); if (o && o.a) this.st = Object.assign(this.fresh(), o); } catch (e) {} }
+  }
+  fresh() { return { v: 1, a: {}, days: {}, car: [], set: null, first: null, bk: null, app: 0 }; }
+  save() {
+        try { localStorage.setItem(this.LS, JSON.stringify(this.st)); }
+    catch (e) { this.say('Progress could not be saved. Free up some storage on the phone.'); }
+  }
+  say(t) { clearTimeout(this.tk); this.setState({ toast: t }); this.tk = setTimeout(() => this.setState({ toast: '' }), 3200); }
+
+  /* Dates */
+  iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  pd(s) { const p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2], 12); }
+  add(s, n) { const d = this.pd(s); d.setDate(d.getDate() + n); return this.iso(d); }
+  diff(a, b) { return Math.round((this.pd(b) - this.pd(a)) / 864e5); }
+  now() { return this.iso(new Date()); }
+  nice(s, w) { return this.pd(s).toLocaleDateString('en-GB', w ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' }).replace(',', ''); }
+  n(x) { return x.toLocaleString('en-GB'); }
+  pl(x, w, ws) { return this.n(x) + ' ' + (x === 1 ? w : ws || w + 's'); }
+
+  /* Rules. Wrong: back tomorrow. Right on a retry: once more 7 days later. Right again: cleared.
+     Questions not reached stay at the front of the queue, so every later question moves back. */
+  unseen(m) { const c = new Set(this.st.car), ok = (q) => q && !this.st.a[q.id] && (!m || q.m); return [...this.st.car.map((i) => this.BY[i]).filter(ok), ...this.Q.filter((q) => ok(q) && !c.has(q.id))]; }
+  due(t, m) { const a = this.st.a; return Object.keys(a).filter((i) => this.BY[i] && (!m || this.BY[i].m) && a[i].due && a[i].due <= t).sort((x, y) => (a[x].due < a[y].due ? -1 : a[x].due > a[y].due ? 1 : 0)); }
+  compose(m, base) {
+    const has = new Set(base.map((x) => x.id));
+    return [...this.due(this.now(), m).filter((i) => !has.has(i)).map((id) => ({ id, k: 'r' })), ...this.fresh10(m, has).map((q) => ({ id: q.id, k: 'n' }))];
+  }
+  /* A mixed set is 5 scenarios and 5 book questions while both last. */
+  fresh10(m, has) {
+    const u = this.unseen(m).filter((q) => !has.has(q.id)); if (m) return u.slice(0, 10);
+    const s = u.filter((q) => !q.m), b = u.filter((q) => q.m), ns = Math.min(s.length, Math.max(5, 10 - b.length)), A = s.slice(0, ns), B = b.slice(0, 10 - ns), out = [];
+    while (A.length || B.length) { if (A.length) out.push(A.shift()); if (B.length) out.push(B.shift()); } return out;
+  }
+  /* Option order. First time: as written. Every later time: jumbled, and never the order last shown. */
+  order(id) {
+    const q = this.BY[id], r = this.st.a[id], n = q.o.length, id0 = q.o.map((_, i) => i); if (!r || !r.h.length || q.f === 1) return id0;
+    const last = (r.o || id0).join(), k = q.f === 2 ? n - 1 : n; let o;
+    do { o = id0.slice(); for (let i = k - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } while (o.join() === last);
+    return o;
+  }
+  redo(ids) {
+    const s = this.st.set, t = this.now(); if (!s || s.d !== t) this.build(); const S = this.st.set, b = this.base();
+    S.it = [...b, ...ids.slice(0, 10).map((id) => ({ id, k: 'd' }))]; S.from = S.i = b.length; S.on = 1; S.pick = null; this.save(); this.go('quiz');
+  }
+  build() {
+    const t = this.now(), s = this.st.set;
+    if (s && s.d === t && s.it.every((x) => this.BY[x.id])) return;
+    if (s && s.on) {
+      const left = s.it.filter((x) => x.k === 'n' && x.sel == null).map((x) => x.id);
+      if (left.length) { this.st.car = [...left, ...this.st.car.filter((i) => !left.includes(i))]; this.st.carD = s.d; }
+    }
+    this.st.car = this.st.car.filter((i) => this.BY[i] && !this.st.a[i]);
+    this.st.set = { d: t, on: 0, from: 0, i: 0, pick: null, it: [] };
+    this.st.set.it = this.compose(0, []); this.save();
+  }
+  chunk() { const s = this.st.set; return s.it.slice(s.from); }
+  base() { const s = this.st.set, c = this.chunk(); return s.on && c.some((x) => x.sel != null) ? s.it.filter((x) => x.k !== 'd' || x.sel != null) : s.it.slice(0, s.from); }
+  begin() { const c = this.chunk(); if (this.st.set.on && c.some((x) => x.sel != null) && c.some((x) => x.sel == null)) this.go('quiz'); else this.setState({ pick: true }); }
+  choose(m) { const s = this.st.set, b = this.base(), add = this.compose(m, b); if (!add.length) return; s.it = [...b, ...add]; s.from = s.i = b.length; s.on = 1; s.pick = null; this.save(); this.go('quiz', { pick: false }); }
+  record(it, sel) {
+    const ok = sel === this.BY[it.id].a, t = this.now(); let r = this.st.a[it.id];
+    if (!r) { r = this.st.a[it.id] = { h: [], due: null, s: 0 }; this.st.first = this.st.first || t; }
+    if (it.ord) r.o = it.ord; r.h.push([t, sel]); (this.st.days[t] = this.st.days[t] || []).push([it.id, sel]);
+    if (!ok) { r.due = this.add(t, 1); r.s = 0; }
+    else if (r.due && r.due <= t) { if (r.s === 0) { r.s = 1; r.due = this.add(t, 7); } else r.due = null; }
+    it.sel = sel;
+  }
+  right1(q) { return this.st.a[q.id].h[0][1] === q.a; }
+  /* 0 = last attempt was wrong. Otherwise the attempt on which it was put right. */
+  outcome(q) { const h = this.st.a[q.id].h; if (h[h.length - 1][1] !== q.a) return 0; let n = h.length; while (n > 1 && h[n - 2][1] === q.a) n--; return n; }
+  tag(id, t) {
+    const q = this.BY[id], h = ((this.st.a[id] || {}).h || []).filter((x) => x[0] < t); if (!h.length) return null;
+    const w = h.filter((x) => x[1] !== q.a).pop(); if (!w) return null;
+    const when = w[0] === this.add(t, -1) ? 'yesterday' : 'on ' + this.nice(w[0]);
+    return h[h.length - 1][1] === q.a ? { long: 'Last check. You got this wrong ' + when + '.', short: 'Last check, wrong ' + when } : { long: (when === 'yesterday' ? 'From yesterday. You got this wrong.' : 'You got this wrong ' + when + '.'), short: when === 'yesterday' ? 'From yesterday, was wrong' : 'Was wrong ' + when };
+  }
+  pace() {
+    const t = this.now(); if (t >= EXAM) return ''; const un = this.unseen(0).length; if (!un) return '';
+    const nw = this.st.set.it.filter((x) => x.k === 'n' && x.sel != null).length, end = this.add(t, Math.ceil(Math.max(0, un - Math.max(0, 10 - nw)) / 10)), over = this.diff(this.add(EXAM, -1), end);
+    return 'At 10 a day you finish on ' + this.nice(end) + (over > 0 ? ', too late for the exam. Do 10 more on ' + this.pl(over, 'day') + ' to catch up.' : '.');
+  }
+
+  /* Words */
+  parts(s) {
+    const out = []; let i = 0; const re = /\b(LEAST|NOT|EXCEPT|FALSE|INCORRECT|CANNOT|NEVER)\b|\bexcept(?=[:.?]?\s*$)/g; let m;
+    while ((m = re.exec(s))) { if (m.index > i) out.push({ t: s.slice(i, m.index), c: '' }); out.push({ t: m[0].toUpperCase(), c: 'em' }); i = m.index + m[0].length; }
+    if (i < s.length) out.push({ t: s.slice(i), c: '' }); return out;
+  }
+  brief(s) { const f = s.split(/(?<=[.?]) /)[0], x = f.length < 12 ? s : f; return x.length > 120 ? x.slice(0, 120).replace(/\s\S*$/, '') + '…' : x; }
+  go = (view, more) => { const m = this.el && this.el.querySelector('.scr'); if (m) this.pos[this.state.view] = m.scrollTop; this.keep = 0; this.setState(Object.assign({ view, copied: false }, more)); };
+  back = (view) => { this.go(view); this.keep = this.pos[view] || 0; };
+  leave() { const v = this.state.view; if (v === 'one') this.back(this.state.one.from); else if (v === 'list') this.back('progress'); else if (v === 'sure') this.go('progress'); else this.go('today'); }
+  componentDidMount() {
+    this.pv = this.state.view;
+    if (!this.local) return;
+    window.addEventListener('popstate', () => {
+      const S = this.state; if (S.big) { try { history.pushState({ d: 1 }, ''); } catch (e) {} return this.setState({ big: '' }); } if (S.dlg || S.pick) return this.setState({ dlg: false, pick: false });
+      if (['today', 'progress', 'key'].includes(S.view)) return;
+      if (S.view === 'one' && S.one.from !== 'today') try { history.pushState({ d: 1 }, ''); } catch (e) {}
+      this.leave();
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && this.state.view === 'today') this.forceUpdate(); });
+  }
+  componentDidUpdate() {
+    const it = this.st.set && this.st.set.it[this.st.set.i], v = this.state.view + (this.state.view === 'quiz' && it ? it.id + (it.sel != null) : '');
+    if (v === this.pv) return; const deep = (x) => /^(quiz|one|sure|list|summary)/.test(x || '');
+    if (this.local && deep(v) && !deep(this.pv)) try { history.pushState({ d: 1 }, ''); } catch (e) {}
+    this.pv = v; const h = this.el && this.el.querySelector('h1'); if (h) h.focus({ preventScroll: true });
+    const m = this.el && this.el.querySelector('.scr'); if (m) m.scrollTop = this.keep || 0; this.keep = 0;
+  }
+
+  renderVals() {
+    this.setup();
+    const S = this.state; let view = S.view, st = this.st;
+    const V = { root: this.root, isToday: false, isF: false, isL: false, pick: S.pick, isQ: false, isA: false, isP: false, isS: false, isK: false, dlg: S.dlg, toast: S.toast, sets: [],
+      toToday: () => this.go('today', { sel: '', mon: '' }), toProgress: () => this.go('progress', { allT: false }), backProgress: () => this.back('progress'), start: () => this.begin(), noPick: () => this.setState({ pick: false }), big: S.big, noBig: () => this.setState({ big: '' }),
+      ask: () => this.askInstall(),
+      check: () => { const s = st.set; if (s.pick == null) return; this.record(s.it[s.i], s.pick); s.pick = null; this.save(); this.setState({ copied: false }); },
+      copy: () => this.copy(), backup: () => this.backup(), restore: () => this.restore(), showAll: () => this.setState({ allT: true }),
+      replace: () => { this.st = this.pend; this.save(); this.go('progress'); this.say('Backup restored'); } };
+    if (view === 'quiz') { const it = st.set && st.set.it[st.set.i]; if (!it) view = 'today'; else if (it.sel != null) { V.isA = true; V.a = this.ansVals(it.id, it.sel, false); } else { V.isQ = true; V.q = this.qVals(it); } }
+    if (view === 'one') { V.isA = true; V.a = this.ansVals(S.one.id, S.one.sel, true); }
+    if (view === 'today') { this.build(); st = this.st; V.isToday = true; V.t = this.todayVals(); V.c = this.calVals(); if (S.pick) V.sets = this.setVals(); }
+    if (view === 'summary') { V.isF = true; V.f = this.sumVals(); }
+    if (view === 'list') { V.isL = true; V.l = this.listVals(); }
+    if (view === 'progress') { V.isP = true; V.p = this.progVals(); }
+    if (view === 'sure') { V.isS = true; const c = (o) => Object.keys(o.a).filter((i) => this.BY[i]).length, a = c(st), b = c(this.pend); V.s = { a: this.n(a) + ' completed', b: this.n(b) + ' completed', when: 'In the backup' + (this.pend.bk ? ', ' + this.nice(this.pend.bk) : ''), warn: (a > b ? 'You would lose ' + this.pl(a - b, 'completed question') + '. ' : '') + 'This cannot be undone.' }; }
+    if (view === 'key') { V.isK = true; V.k = { msg: S.bad || this.kmsg || 'Tap the full link you were sent, or paste it here. Your progress is safe.', val: S.link, off: !S.link.trim(), type: (e) => this.setState({ link: e.target.value }), open: () => this.openLink(S.link) }; }
+    V.tabs = V.isToday || V.isP; V.curT = V.isToday ? 'page' : 'false'; V.curP = V.isP ? 'page' : 'false';
+    return V;
+  }
+  /* Solid tick: right first time. Outlined tick: right on a later attempt. */
+  mark(k) { return k == null ? { ic: 'kn', d: 'M0 0' } : k ? { ic: k > 1 ? 'k2' : 'k1', d: 'M7 12.4l3.4 3.4L17 9' } : { ic: 'k0', d: 'M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2' }; }
+  row(id, sel, sub, from) { const q = this.BY[id]; return { ...this.mark(sel === q.a), text: this.brief(q.q), sub: (sel === q.a ? 'Correct' : 'Wrong') + (sub ? '. ' + sub : ''), open: () => this.go('one', { one: { id, sel, from } }) }; }
+  score(l) { return l.filter((x) => x[1] === this.BY[x[0]].a).length; }
+  dayRows(t) { return (this.st.days[t] || []).filter((x) => this.BY[x[0]]); }
+  todayVals() {
+    const st = this.st, s = st.set, t = this.now(), d = this.diff(t, EXAM), sel = this.state.sel && this.state.sel !== t ? this.state.sel : '';
+    const days = d > 1 ? this.pl(d, 'day') + ' to the exam' : d === 1 ? 'The exam is tomorrow.' : d === 0 ? 'Exam day. Good luck.' : 'The exam was on 1 December.';
+    const done = s.it.filter((x) => x.sel != null), ok = done.filter((x) => x.sel === this.BY[x.id].a).length, bad = done.length - ok, left = s.it.length - done.length, some = this.base() === s.it ? this.compose(0, s.it).length : s.it.length;
+    const btn = done.length && left && this.base() === s.it ? 'Continue today’s quiz' : done.length ? (some ? 'Do ' + Math.min(10, some) + ' more' : '') : s.it.length ? 'Start today’s quiz' : '';
+    const list = this.dayRows(sel || t), rows = list.map((x) => this.row(x[0], x[1], (this.tag(x[0], sel || t) || {}).short, 'today')), V = { head: this.nice(t, 1), sub: days, wa: !!this.wa, install: this.canInstall(), btn, rows, any: rows.length > 0, pace: '', extra: '', marks: null };
+    if (sel) { const r = this.score(list); return Object.assign(V, { title: this.nice(sel, 1), score: r + ' of ' + list.length + ' right', line: r + ' correct, ' + (list.length - r) + ' wrong' }); }
+    const R = s.it.filter((x) => x.k === 'r').length, N = s.it.length - R, car = s.it.filter((x) => x.sel == null && st.car.includes(x.id)).length, open = left > 0;
+    return Object.assign(V, { title: 'Today', score: !s.it.length ? '' : open ? (done.length ? left + ' left' : this.pl(left, 'question')) : ok + ' of ' + done.length + ' right', marks: s.it.length ? s.it.map((x) => this.mark(x.sel == null ? null : x.sel === this.BY[x.id].a)) : null,
+      line: !s.it.length ? 'Nothing is due today.' : done.length ? ok + ' correct, ' + bad + ' wrong' + (open ? ', ' + left + ' to do' : '') : [R ? this.pl(R, 'retry', 'retries') : '', N ? N + ' new' : ''].filter(Boolean).join(', '),
+      extra: open && car ? car + ' left over from ' + (st.carD === this.add(t, -1) ? 'yesterday' : this.nice(st.carD)) + ', included in the new ones.' : !this.unseen(0).length ? 'All ' + this.n(this.Q.length) + ' questions are done. Retries still appear when they are due.' : '', pace: this.pace() });
+  }
+  calVals() {
+    const t = this.now(), mon = this.state.mon || t.slice(0, 7), y = +mon.slice(0, 4), m = +mon.slice(5), sel = this.state.sel || t, first = Object.keys(this.st.days).sort()[0] || t;
+    const lo = (first < t ? first : t).slice(0, 7), hi = (t > EXAM ? t : EXAM).slice(0, 7), move = (n) => { const d = new Date(y, m - 1 + n, 1, 12); this.setState({ mon: this.iso(d).slice(0, 7) }); };
+    const days = Array.from({ length: (new Date(y, m - 1, 1).getDay() + 6) % 7 }, () => ({ c: 'cd', n: '', off: true, on: false, label: '', pick: null }));
+    for (let i = 1, z = new Date(y, m, 0).getDate(); i <= z; i++) {
+      const d = mon + '-' + String(i).padStart(2, '0'), l = this.dayRows(d), now = d === t;
+      days.push({ n: i, c: 'cd' + (now ? ' now' : l.length ? ' has' : ''), off: !now && !l.length, on: d === sel, label: this.nice(d, 1) + (now ? ', today' : '') + (l.length ? ', ' + this.score(l) + ' of ' + l.length + ' right' : ''), pick: () => this.setState({ sel: d }) });
+    }
+    return { name: new Date(y, m - 1, 1, 12).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), days, noPrev: mon <= lo, noNext: mon >= hi, prev: () => move(-1), next: () => move(1) };
+  }
+  setVals() {
+    const b = this.base(), one = (m, name, what, none) => { const c = this.compose(m, b), r = c.filter((x) => x.k === 'r').length, n = c.length - r; return { name, what, off: !c.length, count: c.length ? [n ? n + ' new' : '', r ? this.pl(r, 'retry', 'retries') : ''].filter(Boolean).join(' and ') : none, go: () => this.choose(m) }; };
+    return [one(0, 'Mixed set', 'Scenarios and book questions together', 'All questions are done'), one(1, 'Book set', 'Only questions from Massachusetts and Chern', 'All ' + this.Q.filter((q) => q.m).length + ' book questions are done')];
+  }
+  sumVals() {
+    const t = this.st.set.d, c = this.chunk().filter((x) => x.sel != null), g = (ok) => c.filter((x) => (x.sel === this.BY[x.id].a) === ok).map((x) => this.row(x.id, x.sel, (this.tag(x.id, t) || {}).short, 'summary')), w = g(false), r = g(true);
+    return { right: r.length, of: 'of ' + c.length + ' right', groups: [{ name: w.length + ' wrong', note: 'These come back tomorrow with the options jumbled.', rows: w }, { name: r.length + ' correct', note: 'Tap any question to read its answer.', rows: r }].filter((x) => x.rows.length) };
+  }
+  listVals() {
+    const L = this.state.list, k = L.t, P = this.Q.filter((q) => (k === 'all' ? true : k[0] === 'g' ? q.g === k.slice(2) : !!q.m === (k === 'm:1'))), A = P.filter((q) => this.st.a[q.id]), o = (q) => this.outcome(q);
+    const is = { all: () => true, one: (q) => o(q) === 1, two: (q) => o(q) > 1, no: (q) => o(q) === 0 }, last = (q) => { const h = this.st.a[q.id].h; return h[h.length - 1]; };
+    const F = A.filter(is[L.f]).sort((x, y) => (last(x)[0] < last(y)[0] ? 1 : last(x)[0] > last(y)[0] ? -1 : 0)), f1 = A.filter((q) => this.right1(q)).length;
+    const chip = (f, t, mk) => ({ t, ic: '', d: '', ...(mk == null ? {} : this.mark(mk)), n: this.n(A.filter(is[f]).length), on: L.f === f, pick: () => this.setState({ list: { t: k, f }, show: 30 }) });
+    const old = F.slice().reverse();
+    return { redo: F.length ? 'Do ' + (F.length > 10 ? '10 of these' : F.length > 1 ? 'these ' + F.length : 'this one') + ' again' : '', redoGo: () => this.redo(old.map((q) => q.id)), name: k === 'all' ? 'All questions' : k[0] === 'g' ? k.slice(2) : k === 'm:1' ? 'Book questions' : 'Scenario questions', first: A.length ? this.n(f1) + ' of ' + this.n(A.length) + ' right first time (' + Math.round(100 * f1 / A.length) + '%)' : 'Nothing attempted yet', done: this.n(A.length) + ' of ' + this.n(P.length) + ' attempted',
+      chips: [chip('all', 'All'), chip('one', 'Attempt 1', 1), chip('two', 'Attempt 2 or later', 2), chip('no', 'Incorrect', 0)],
+      rows: F.slice(0, this.state.show).map((q) => { const n = o(q), l = last(q); return { ...this.mark(n), text: this.brief(q.q), sub: (n ? 'Correct on attempt ' + n : 'Incorrect after ' + this.pl(this.st.a[q.id].h.length, 'attempt')) + ', ' + this.nice(l[0]), open: () => this.go('one', { one: { id: q.id, sel: l[1], from: 'list' } }) }; }),
+      empty: F.length ? '' : 'No questions here yet.', more: F.length > this.state.show ? 'Show ' + Math.min(30, F.length - this.state.show) + ' more' : '', show: () => this.setState({ show: this.state.show + 30 }) };
+  }
+  qVals(it) {
+    const s = this.st.set, q = this.BY[it.id], i = s.i - s.from, n = s.it.length - s.from, tag = it.k === 'd' ? { long: 'Doing this one again.' } : it.k === 'r' && this.tag(it.id, this.now()); if (!it.ord) { it.ord = this.order(it.id); this.save(); }
+    return { pct: (100 * i / n) + '%', pos: (i + 1) + ' of ' + n, retry: !!tag, tag: tag ? tag.long : '', parts: this.parts(q.q), off: s.pick == null, ctx: q.x || '', pics: this.pics(q), opts: it.ord.map((i, n) => ({ t: q.o[i], l: 'ABCD'[n], on: s.pick === i, pick: () => { s.pick = i; this.save(); this.forceUpdate(); } })) };
+  }
+  ansVals(id, sel, back) {
+    const q = this.BY[id], ok = sel === q.a, s = this.st.set, rec = this.st.a[id] || {}, ord = (rec.o || q.o.map((_, i) => i)), L = q.o.map((_, i) => 'ABCD'[ord.indexOf(i)]), unsure = /not confirmed/.test(q.st), ns = /^Not searchable/.test(q.s || ''); this.term = q.s;
+    const last = !back && !s.it.some((x) => x.sel == null);
+    const h = back ? this.st.a[id].h : [];
+    return { hist: h.length > 1 ? 'Your attempts: ' + h.map((x) => (x[1] === q.a ? 'correct ' : 'wrong ') + this.nice(x[0])).join(', ') + '.' : '', leave: !back, cls: ok ? 'rs y' : 'rs', icon: ok ? 'M10 18.5l5.5 5.5L26 12.5' : 'M12 12l12 12M24 12L12 24', head: ok ? 'Correct' : 'Wrong. The answer is ' + L[q.a], right: L[q.a] + '. ' + q.o[q.a], link: q.u || null, ctx: q.x || '', pics: this.pics(q), why: q.oe ? ord.filter((i) => i !== q.a).map((i) => ({ l: L[i], t: q.o[i], e: q.oe[i] })) : null, whyHead: /\b(LEAST|NOT|EXCEPT|FALSE|INCORRECT)\b/.test(q.q) ? 'Why the others are not the answer' : 'Why the others are wrong', again: back ? () => this.redo([id]) : null, wrong: !ok, chose: 'You chose ' + L[sel] + '. ' + q.o[sel], e: q.e.replace(/\{(\d)\}/g, (_, i) => L[i]),
+      note: (q.n || '').replace(/^OUTDATED (ANSWER|RULE)\. /, ''), noteHead: /outdated/.test(q.st) ? 'The book’s answer is out of date' : /corrected/.test(q.st) ? 'The book has a misprint' : /^Answer by Claude/.test(q.st) ? 'The book’s answer page is missing' : /disagree/.test(q.n || '') ? 'The two books disagree' : 'Current guidance',
+      from: q.m ? 'From your MCQ book' : 'Written by Claude from your books', unsure, sure: !unsure, st: q.m ? '' : 'Claude checked the answer against this source', book: q.b, page: (q.p ? 'PDF page ' + q.p : '') + (q.m && q.w ? ', ' + q.w[0].toLowerCase() + q.w.slice(1) : ''), ans: q.ap ? 'Answer on PDF page ' + q.ap : '', term: ns ? '' : q.s, noterm: ns ? q.s : '', copy: this.state.copied ? 'Copied' : 'Copy', topic: 'Topic: ' + q.g,
+      parts: this.parts(q.q), opts: ord.map((i) => ({ t: q.o[i], l: L[i], c: i === q.a ? 'y' : i === sel ? 'n' : '', tag: i === q.a ? (ok ? 'Right answer, and yours' : 'Right answer') : i === sel ? 'Your answer' : '' })),
+      btn: back ? 'Back' : last ? 'Finish' : 'Next question', act: back ? () => this.leave() : () => { s.i++; this.save(); last ? this.go('summary') : this.setState({ copied: false }); } };
+  }
+  progVals() {
+    const st = this.st, P = this.Q, a = (q) => st.a[q.id], calc = (l) => { const k = l.filter(a), f = k.filter((q) => this.right1(q)).length; return [k.length, f, k.length ? Math.round(100 * f / k.length) : null]; };
+    const open = (t) => () => this.go('list', { list: { t, f: 'all' }, show: 30 });
+    const row = (n, l, t) => { const c = calc(l); return { n, r: c[0] ? this.n(c[1]) + ' of ' + this.n(c[0]) + ' right first time' : '', c: this.n(c[0]) + ' of ' + this.n(l.length) + ' attempted', p: c[2] == null ? '–' : c[2] + '%', k: c[0], v: c[0] ? c[1] / c[0] : 2, z: l.length, open: open(t) }; };
+    const G = {}; P.forEach((q) => (G[q.g] = G[q.g] || []).push(q)); const T = Object.keys(G).map((g) => row(g, G[g], 'g:' + g));
+    const big = T.filter((r) => r.k >= 10).sort((x, y) => x.v - y.v || y.z - x.z), low = T.filter((r) => r.k < 10).sort((x, y) => y.k - x.k || y.z - x.z), rows = [...big, ...low], c = calc(P);
+    const since = st.bk ? this.diff(st.bk, this.now()) : st.first ? this.diff(st.first, this.now()) : 0;
+    return { open: open('all'), done: this.n(c[0]), of: 'of ' + this.n(P.length) + ' attempted', pct: (100 * c[0] / P.length) + '%', first: c[2] == null ? '–' : c[2] + '%', ratio: c[0] ? this.n(c[1]) + ' of ' + this.n(c[0]) + ' right first time' : 'right first time', wait: this.n(P.filter((q) => a(q) && a(q).due).length), late: since >= 30, lateText: st.bk ? 'Your last one was ' + this.pl(since, 'day') + ' ago.' : 'You have not saved one yet.',
+      topHead: big.length ? 'Weakest topics first' : 'By topic', topSub: big.length ? 'Ranked by the share you got right on the first attempt. Topics with fewer than 10 attempted come last.' : 'Topics are ranked by the share right on the first attempt, once 10 in a topic are attempted.', topics: this.state.allT ? rows : rows.slice(0, 5), hid: !this.state.allT && rows.length > 5 ? 'Show all ' + rows.length + ' topics' : '',
+      src: [row('Book questions', P.filter((q) => q.m), 'm:1'), row('Scenario questions', P.filter((q) => !q.m), 'm:0')], bk: (st.bk ? 'Last saved on ' + this.nice(st.bk) + '. ' : 'You have not saved a backup yet. ') + 'Progress is kept only on this phone.' };
+  }
+  pics(q) { return q.im ? q.im.map((p) => { const src = this.pic(p[0]); return { src: src || BLANK, w: p[1], h: p[2], cap: p[3], alt: src ? 'Clinical picture. ' + p[3] : 'Loading picture', open: () => src && this.setState({ big: src }) }; }) : null; }
+  pic() { return ''; }
+  async copy() {
+    const t = this.term;
+    try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); try { document.execCommand('copy'); } catch (f) {} x.remove(); }
+    this.setState({ copied: true }); clearTimeout(this.ck); this.ck = setTimeout(() => this.setState({ copied: false }), 1800);
+  }
+  restore() {
+    const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json';
+    f.onchange = async () => { try { const o = JSON.parse(await f.files[0].text()); if (o.v !== 1 || !o.a || typeof o.a !== 'object' || !o.days) throw 0; this.pend = Object.assign(this.fresh(), o); this.go('sure'); } catch (e) { this.say('That file is not a Scenario Ten backup'); } };
+    f.click();
+  }
+}
+</script>
+<script>
+"use strict";
+const phone = document.getElementById("phone"), tpl = document.getElementById("tpl").content, KEY = "scenarioten.k", BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", pics = {};
+let installEv = null, up = false, secret = "";
+
+class App extends Component {
+  LS = "scenarioten.v1";
+  canInstall() { return !!installEv; }
+  async askInstall() { const e = installEv; installEv = null; if (e) e.prompt(); this.forceUpdate(); }
+  openLink(t) { this.setState({ bad: "" }); open_(t.trim().split("#").pop()); }
+  loaded(bank) { BANK = bank; this.Q = bank; this.BY = {}; bank.forEach((q) => { this.BY[q.id] = q; }); this.go("today", { link: "", bad: "" }); keepPics(); }
+  /* Pictures are locked like the questions, and opened only when shown. */
+  pic(n) { if (pics[n]) return pics[n].url || ""; const p = pics[n] = { url: "" };
+    fetch("pics/" + n + ".bin").then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => open1(b, secret)).then((raw) => { p.url = URL.createObjectURL(new Blob([raw], { type: "image/jpeg" })); this.forceUpdate(); }).catch(() => { delete pics[n]; this.say("A picture could not load. Connect to the internet and open the question again."); });
+    return ""; }
+  async backup() {
+    const t = this.now(), name = "scenario-ten-backup-" + t + ".json", txt = JSON.stringify({ ...this.st, bk: t });
+    try {
+      const f = new File([txt], name, { type: "application/json" });
+      if (/Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return this.saved(t); }
+    } catch (e) { if (e.name === "AbortError") return; }
+    const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); l.download = name; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+    this.saved(t);
+  }
+  saved(t) { this.st.bk = t; this.save(); this.say("Backup saved"); }
+}
+const app = new App({});
+app.state.view = "key";
+function paint() { const f = document.createElement("div"); make(tpl, app.renderVals(), f); if (!up) phone.textContent = ""; sync(phone, f); if (up) app.componentDidUpdate(); else { up = true; app.componentDidMount(); } }
+
+/* Unlock the questions. The key is the part of the link after #, which is never sent to the server. */
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function open1(buf, key) { const k = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]); return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, k, buf.slice(12)); }
+async function unlock(buf, key) { return JSON.parse(await new Response(new Blob([await open1(buf, key)]).stream().pipeThrough(new DecompressionStream("gzip"))).text()).q; }
+/* Saves every picture on the phone in the background, so the app works without internet. */
+async function keepPics() { try { await navigator.serviceWorker.ready; for (let i = 0; i < PICS; i++) { if (!(await caches.match("pics/" + i + ".bin"))) await fetch("pics/" + i + ".bin"); } } catch (e) {} }
+const kept = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+async function open_(given) {
+  const keys = [...new Set([given, kept()].filter(Boolean))]; let buf;
+  if (!keys.length) { app.setState({ view: "key" }); return; }
+  try { const r = await fetch("questions.bin"); if (!r.ok) throw 0; buf = await r.arrayBuffer(); }
+  catch (e) { app.setState({ view: "key", link: given || "", bad: "Connect to the internet once so the questions can load." }); addEventListener("online", () => open_(given), { once: true }); return; }
+  for (const k of keys) {
+    let q; try { q = await unlock(buf, k); } catch (e) { continue; }
+    secret = k; try { localStorage.setItem(KEY, k); } catch (e) {}
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    app.loaded(q); return;
+  }
+  app.setState({ view: "key", bad: "That link did not open the questions. Check that the whole link was copied." });
+}
+const fromLink = () => open_(location.hash.slice(1));
+addEventListener("hashchange", () => { if (location.hash.length > 1) fromLink(); });
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEv = e; if (up) app.forceUpdate(); });
+setInterval(() => { if (!document.hidden && app.state.view === "today" && app.st.set && app.st.set.d !== app.now()) app.go("today", { sel: "", mon: "", pick: false }); }, 6e4);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+fromLink();
+</script>
+</body>
+</html>
